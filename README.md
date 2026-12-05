@@ -28,13 +28,13 @@ This project uses **Deep Learning, Computer Vision, and the Spotify API** to ana
 ## 🚀 How It Works
 
 The application follows a simple workflow:
-
-1. **Open the Camera:** The user clicks the camera button to access the live camera feed.
-2. **Capture Facial Expressions:** The application obtains an image of the user's face.
-3. **Analyze the Emotion:** The user clicks the emotion analysis button to process the captured image.
-4. **Predict the Emotion:** The trained EfficientNet-based CNN model analyzes the facial expression and predicts an emotion.
-5. **Recommend Songs:** The application uses the detected emotion to retrieve relevant song recommendations through the Spotify API.
-6. **Display and Play Music:** The detected emotion and recommended songs are displayed in the Streamlit interface, allowing the user to click the play button to start playback.
+1. **Connect Spotify**: Enter your Spotify Client ID, Client Secret, and Redirect URL in the sidebar and click Connect.
+2. **Open the Camera:** The user clicks the camera button to access the live camera feed.
+3. **Capture Facial Expressions:** The application obtains an image of the user's face.
+4. **Analyze the Emotion:** The user clicks the emotion analysis button to process the captured image.
+5. **Predict the Emotion:** The trained EfficientNet-based CNN model analyzes the facial expression and predicts an emotion.
+6. **Recommend Songs:** The application uses the detected emotion to retrieve relevant song recommendations through the Spotify API.
+7. **Display and Play Music:** The detected emotion and recommended songs are displayed in the Streamlit interface, allowing the user to click the play button to start playback.
 
 ## 🏗️ System Architecture
 
@@ -45,23 +45,19 @@ The application follows a simple workflow:
    Streamlit Interface
          |
          v
-     Open Camera
+    Webcam (OpenCV)
          |
          v
-  Capture Facial Image
-         |
-         v
-   OpenCV Processing
+  YuNet Face Detection 
          |
          v
   EfficientNet CNN Model
-    (Transfer Learning)
          |
          v
   Emotion Classification
          |
          v
-   Spotify API Integration
+    Spotify Search API
          |
          v
   Mood-Based Song Results
@@ -70,16 +66,6 @@ The application follows a simple workflow:
      Play Music
 ```
 
-## 📦 Project Requirements
-
-The project uses Python and the following technologies:
-
-- Streamlit
-- Keras
-- OpenCV
-- EfficientNet-based CNN model
-- Spotify API access and credentials
-
 The trained emotion recognition model and Spotify API configuration must be available for the complete application to work.
 
 ## ⚙️ Installation and Setup
@@ -87,14 +73,23 @@ The trained emotion recognition model and Spotify API configuration must be avai
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/mohitsinghmehra1/facial-emotion-music-recommendation.git
+git clone https://github.com/mohitsinghmahara/facial-emotion-music-recommendation.git
 ```
 
 ### 2. Install Dependencies
-
+```bash
+pip install -r requirements.txt
+```
 
 ### 3. Configure Spotify API Access
 
+Go to the Spotify Developer Dashboard and create an app.
+
+Add this Redirect URI in the app settings: http://127.0.0.1:9090/callback
+
+Copy the Client ID and Client Secret. You will type them into the app's sidebar when it starts.
+
+A Spotify Premium account is required for playback control, and the Spotify desktop app must be open and active on your computer.
 
 ### 4. Prepare the Emotion Recognition Model
 
@@ -104,13 +99,9 @@ If the model must be trained separately, complete the training process before ru
 
 ### 5. Run the Application
 
-If your main Streamlit application file is named `app.py`, run:
-
 ```bash
 streamlit run app.py
 ```
-
-**Note:** Replace `app.py` with the actual filename of your Streamlit entry point if it differs.
 
 ## 🎮 How to Use
 
@@ -145,7 +136,15 @@ The general process is:
 - Display the recommended songs in the application.
 - Allow the user to initiate playback through the provided play control.
 
-Actual playback functionality depends on the Spotify API endpoints, authentication permissions, and playback method implemented in the application.
+## 🎧 Emotion to Music Mapping
+
+| Emotion | Mood | Spotify Search Query |
+|:--------|:----:|:---------------------|
+| **Happy** | 😊 | `cheerful upbeat feel good English songs` |
+| **Sad** | 😢 | `sad emotional heartbreak Hindi songs` |
+| **Angry** | 😡 | `aggressive intense rage rock Hindi or English songs` |
+| **Surprise** | 😲 | `surprising unexpected dramatic exciting energetic English songs` |
+| **Neutral** | 😐 | `calm mellow soft background easy listening English songs` |
 
 ## 📁 Project Structure
 
@@ -155,7 +154,6 @@ The following is an illustrative structure for organizing the project. Adapt the
 facial-emotion-music-recommendation/
 │
 ├── .git/                                  # Git version control data
-├── .spotify_cache                         # Spotify authentication cache
 │
 ├── facialmodeltrainingnotebook.ipynb      # Jupyter notebook for model training
 ├── facial_model_raf_best.keras            # Trained facial emotion recognition model
@@ -163,16 +161,9 @@ facial-emotion-music-recommendation/
 ├── camera.png                             # Camera-related image asset
 ├── app.py                                 # Main Streamlit application
 └── modelClasses.py                        # Model and emotion class definitions
+└── requirements.txt                        # Model and emotion class definitions
 
 ```
-
-## 🔒 Privacy and Security
-
-- Camera access should be initiated by the user.
-- Facial images should be handled according to the application's privacy requirements.
-- Spotify credentials and access tokens should not be committed to the repository.
-- Use environment variables or Streamlit secrets to manage sensitive configuration.
-- Do not assume that facial emotion predictions perfectly represent a person's actual mood.
 
 ## 🔮 Future Improvements
 
@@ -182,24 +173,6 @@ Potential improvements for the project include:
 - Adding support for a wider range of emotion categories.
 - Enhancing the music recommendation logic with user preferences.
 - Improving the interface for displaying recommended songs and playback controls.
-- Improving camera feedback and handling cases where no face is detected.
-- Adding automated tests for emotion prediction and recommendation workflows.
-
-## 🤝 Contributing
-
-Contributions, suggestions, and improvements are welcome.
-
-1. Fork the repository.
-2. Create a new branch for your changes.
-3. Implement and test your improvements.
-4. Commit your changes with a descriptive message.
-5. Open a pull request describing your changes.
-
-## 📄 License
-
-No license has been specified for this project yet.
-
-Before making the repository publicly available for reuse, choose an appropriate license and add a corresponding `LICENSE` file. Until a license is added, others generally do not have permission to reuse, distribute, or modify your copyrighted code beyond what applicable law permits.
 
 ## 👨‍💻 Author
 
